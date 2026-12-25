@@ -12,6 +12,7 @@ import {
   type ProjectItem,
   type SkillNode,
 } from './data/universe';
+import { ALL_ECOSYSTEM_PROJECTS, type EcosystemProject } from './data/projectsEcosystem';
 import { soundEngine } from './audio/soundEngine';
 import { UniverseScene } from './three/UniverseScene';
 import { IntroOverlay } from './components/IntroOverlay';
@@ -99,7 +100,7 @@ export function App() {
   const [activeWorldIndex, setActiveWorldIndex] = useState(0);
   const [hudProgress, setHudProgress] = useState(0);
   const [selectedSkill, setSelectedSkill] = useState<SkillNode | null>(null);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProject, setSelectedProject] = useState<EcosystemProject | null>(null);
   const [defenderFinish] = useState<DefenderFinish>(DEFENDER_FINISHES[0]);
   const [headlightsOn] = useState(true);
   const [contextLost, setContextLost] = useState(false);
@@ -112,11 +113,15 @@ export function App() {
   const tweenProxy = useRef({ t: 0 });
   const prevWorldRef = useRef(0);
 
-  // Track responsive layout cleanly
+  // Track responsive layout cleanly across resize & mobile rotation
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth < 860);
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+    };
   }, []);
 
   // Graceful preloader release once Canvas mounts
@@ -164,7 +169,7 @@ export function App() {
     };
   }, [entered]);
 
-  // Completely lock background scrolling on BOTH Page 3 (skill inspector) & Page 4 (project dossier)
+  // Completely lock background scrolling on Page 3 (skill inspector), Page 4 (archive / dossier)
   // while allowing [data-lenis-prevent] modules to scroll natively inside themselves.
   useEffect(() => {
     const isOverlayOpen = Boolean(selectedProject || selectedSkill);
@@ -226,6 +231,12 @@ export function App() {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       window.scrollTo({ top: WORLDS[0].focusT * maxScroll });
     }, 60);
+  }, []);
+
+  const handleSelectBaseProject = useCallback((project: ProjectItem) => {
+    const matched = ALL_ECOSYSTEM_PROJECTS.find((p) => p.id === project.id);
+    if (matched) setSelectedProject(matched);
+    else setSelectedProject({ ...project, number: '00', tier: 'featured', motif: 'grid' });
   }, []);
 
   const handleNavigateWorld = useCallback(
@@ -299,7 +310,7 @@ export function App() {
                 selectedSkill={selectedSkill}
                 onSelectSkill={setSelectedSkill}
                 selectedProject={selectedProject}
-                onSelectProject={setSelectedProject}
+                onSelectProject={handleSelectBaseProject}
                 defenderFinish={defenderFinish}
                 headlightsOn={headlightsOn}
                 onProgressSample={handleProgressSample}
@@ -347,11 +358,10 @@ export function App() {
         progress={hudProgress}
         selectedSkill={selectedSkill}
         onSelectSkill={setSelectedSkill}
-        onSelectProject={setSelectedProject}
         onNextWorld={handleNextWorld}
       />
 
-      {/* Project Dossier Slide-Over */}
+      {/* Project Dossier Slide-Over (only from 3D monuments if clicked directly) */}
       <ProjectDossier project={selectedProject} onClose={() => setSelectedProject(null)} />
 
       {/* Virtual Scroll Spine driving the continuous 3D camera journey */}

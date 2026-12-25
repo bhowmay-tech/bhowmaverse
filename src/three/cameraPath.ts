@@ -49,10 +49,10 @@ const CAMERA_POS_POINTS = [
   new THREE.Vector3(-42, 5.2, -155),
   new THREE.Vector3(-62, 4.4, -162),
 
-  // 18–20: WORLD 04 — THE CREATION CHAMBER (center -68,2,-182; monoliths arc at z -187.8..-190.8)
-  new THREE.Vector3(-68, 3.2, -164.0), // 18: dead-center symmetrical IMAX gallery view of all 4 monoliths!
-  new THREE.Vector3(-64, 3.0, -166.5),
-  new THREE.Vector3(-68, 3.6, -204),
+  // 18–20: WORLD 04 — THE CREATION CHAMBER (Grand 3-tier amphitheater housing ALL 29 monoliths!)
+  new THREE.Vector3(-68, 4.2, -154.5), // 18: grand panoramic framing of all 4 Flagship + 10 Major + 15 Minor monoliths
+  new THREE.Vector3(-62, 3.8, -158.0),
+  new THREE.Vector3(-68, 4.2, -206),
 
   // 21–22: Ascent -> Next Dimension
   new THREE.Vector3(-48, 6.2, -214),
@@ -97,8 +97,8 @@ const CAMERA_LOOK_POINTS = [
   new THREE.Vector3(-68, 2.2, -188),
 
   // 18–20: WORLD 04 — THE CREATION CHAMBER
-  new THREE.Vector3(-68, 1.5, -190),
-  new THREE.Vector3(-68, 2.0, -190),
+  new THREE.Vector3(-68, 0.9, -190.5),
+  new THREE.Vector3(-68, 1.3, -190.5),
   new THREE.Vector3(-42, 1.5, -214),
 
   // 21–22: Ascent -> Next Dimension

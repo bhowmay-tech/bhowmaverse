@@ -51,7 +51,10 @@ export function WorldThinking({ isMobile }: { isMobile: boolean }) {
   const c = WORLD_CENTERS.thinking;
 
   return (
-    <group position={[c.x, c.y, c.z]}>
+    <group
+      position={[c.x, c.y + (isMobile ? 2.4 : 0), c.z]}
+      scale={isMobile ? 0.56 : 1}
+    >
       {/* Central impossible sculptural knot */}
       <mesh ref={coreRef} castShadow>
         <torusKnotGeometry args={[3.2, 0.48, 160, 24, 3, 5]} />

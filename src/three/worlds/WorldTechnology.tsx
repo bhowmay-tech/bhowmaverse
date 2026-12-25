@@ -20,6 +20,7 @@ function SkillArtifact({
   isSelected,
   onSelect,
   showLabels,
+  isMobile,
 }: {
   skill: SkillNode;
   index: number;
@@ -27,6 +28,7 @@ function SkillArtifact({
   isSelected: boolean;
   onSelect: (s: SkillNode) => void;
   showLabels: boolean;
+  isMobile: boolean;
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const groupRef = useRef<THREE.Group>(null);
@@ -37,9 +39,9 @@ function SkillArtifact({
   const ringCount = isOuter ? Math.max(1, total - 8) : Math.min(8, total);
   const ringIdx = isOuter ? index - 8 : index;
   const baseAngle = (ringIdx / ringCount) * Math.PI * 2 + (isOuter ? Math.PI / ringCount : 0);
-  const radius = isOuter ? 8.6 : 5.6;
+  const radius = isMobile ? (isOuter ? 5.1 : 3.4) : (isOuter ? 8.6 : 5.6);
   const orbitSpeed = isOuter ? -0.062 : 0.088;
-  const yOffset = (isOuter ? 2.45 : -0.35) + Math.sin(ringIdx * 1.45) * (isOuter ? 1.55 : 1.25);
+  const yOffset = (isOuter ? (isMobile ? 1.8 : 2.45) : (isMobile ? -0.25 : -0.35)) + Math.sin(ringIdx * 1.45) * (isMobile ? 0.85 : (isOuter ? 1.55 : 1.25));
 
   useFrame((state, rawDelta) => {
     const dt = Math.min(rawDelta, 0.05);
@@ -108,7 +110,7 @@ function SkillArtifact({
         />
       </mesh>
 
-      {showLabels && (
+      {showLabels && !isMobile && (
         <Html position={[0, -1.18, 0]} center distanceFactor={16} zIndexRange={[10, 0]}>
           <button
             type="button"
@@ -190,7 +192,10 @@ export function WorldTechnology({ selectedSkill, onSelectSkill, isActiveWorld, i
   const c = WORLD_CENTERS.technology;
 
   return (
-    <group position={[c.x, c.y, c.z]}>
+    <group
+      position={[c.x, c.y + (isMobile ? 1.85 : 0), c.z]}
+      scale={isMobile ? 0.72 : 1}
+    >
       {/* Central computational monolith lattice */}
       <group ref={coreRef}>
         <mesh>
@@ -227,6 +232,7 @@ export function WorldTechnology({ selectedSkill, onSelectSkill, isActiveWorld, i
           isSelected={selectedSkill?.id === skill.id}
           onSelect={(s) => onSelectSkill(selectedSkill?.id === s.id ? null : s)}
           showLabels={isActiveWorld}
+          isMobile={isMobile}
         />
       ))}
 
@@ -264,13 +270,13 @@ export function WorldTechnology({ selectedSkill, onSelectSkill, isActiveWorld, i
         <ringGeometry args={[2.5, 16, 64]} />
         <meshStandardMaterial color="#070b11" metalness={0.9} roughness={0.25} side={THREE.DoubleSide} />
       </mesh>
-      {/* Dual concentric floor orbital rings matching inner (5.6) & outer (8.6) skill rings */}
+      {/* Dual concentric floor orbital rings matching inner & outer skill rings */}
       <mesh position={[0, -4.58, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[5.58, 5.64, 96]} />
+        <ringGeometry args={[isMobile ? 3.38 : 5.58, isMobile ? 3.44 : 5.64, 96]} />
         <meshBasicMaterial color="#8cb3d9" transparent opacity={0.44} />
       </mesh>
       <mesh position={[0, -4.58, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[8.58, 8.64, 112]} />
+        <ringGeometry args={[isMobile ? 5.08 : 8.58, isMobile ? 5.14 : 8.64, 112]} />
         <meshBasicMaterial color="#e0b882" transparent opacity={0.34} />
       </mesh>
 

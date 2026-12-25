@@ -116,6 +116,7 @@ export function HudNavigation({
         {menuOpen && (
           <motion.div
             className="atlas-overlay"
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

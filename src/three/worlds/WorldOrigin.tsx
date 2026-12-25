@@ -108,6 +108,7 @@ function BrandBackdropWordmark({
     const dt = Math.min(rawDelta, 0.05);
     const t = state.clock.elapsedTime;
     const scrollLocal = THREE.MathUtils.clamp((progressRef.current - 0.125) / 0.12, -1, 1);
+    const aspect = state.size.width / Math.max(1, state.size.height);
 
     // Smooth cinematic materialize reveal on mount
     revealRef.current = THREE.MathUtils.damp(revealRef.current, 1, 2.2, dt);
@@ -115,8 +116,8 @@ function BrandBackdropWordmark({
     shaderMat.uniforms.uReveal.value = revealRef.current;
 
     if (groupRef.current) {
-      const baseY = isMobile ? 4.18 : 4.56;
-      const baseScale = isMobile ? 0.44 : 0.94;
+      const baseY = aspect < 1 ? 4.28 : 4.56;
+      const baseScale = aspect < 1 ? THREE.MathUtils.clamp(aspect * 0.92, 0.36, 0.72) : Math.min(0.94, aspect * 0.62);
       groupRef.current.position.y =
         baseY + Math.sin(t * 0.6) * 0.065 + Math.abs(scrollLocal) * 0.22;
       groupRef.current.rotation.y = state.pointer.x * 0.045 - scrollLocal * 0.06;
@@ -143,8 +144,8 @@ function BrandBackdropWordmark({
   return (
     <group
       ref={groupRef}
-      position={isMobile ? [-0.05, 4.18, -3.55] : [-0.18, 4.56, -3.65]}
-      scale={isMobile ? 0.44 : 0.94}
+      position={isMobile ? [-0.05, 4.28, -3.55] : [-0.18, 4.56, -3.65]}
+      scale={isMobile ? 0.42 : 0.94}
     >
       {/* Main animated liquid-champagne wordmark plane */}
       <mesh material={shaderMat}>

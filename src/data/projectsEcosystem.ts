@@ -1,0 +1,403 @@
+import { PROJECTS, type ProjectItem } from './universe';
+
+export type ProjectTier = 'featured' | 'minor' | 'major';
+export type ThumbMotif = 'doc' | 'nodes' | 'wave' | 'bars' | 'shield' | 'grid' | 'orbit';
+
+export interface EcosystemProject extends ProjectItem {
+  number: string;
+  tier: ProjectTier;
+  repoName?: string;
+  problem?: string;
+  solution?: string;
+  architecture?: string;
+  motif: ThumbMotif;
+  externalApiOptional?: boolean;
+}
+
+/** Existing flagship creations preserved intact (zero replacement, deletion, or duplication) */
+export const FEATURED_ECOSYSTEM: EcosystemProject[] = PROJECTS.map((p, idx) => ({
+  ...p,
+  number: `0${idx + 1}`,
+  tier: 'featured',
+  motif: idx === 0 ? 'shield' : idx === 1 ? 'orbit' : idx === 2 ? 'nodes' : 'grid',
+  problem:
+    idx === 0
+      ? 'Cosmetic ingredient labels are dense and confusing for everyday consumers trying to protect their skin and hair.'
+      : idx === 1
+        ? 'Collegiate tech events often rely on generic registration pages that fail to inspire student builders.'
+        : idx === 2
+          ? 'Early-stage builders struggle to translate rough ideas into structured specs, architecture, and build roadmaps.'
+          : 'A living portfolio needs dedicated architectural space to evolve alongside new experiments.',
+  solution: p.description,
+  architecture:
+    idx === 0
+      ? 'React + TypeScript SPA with AI ingredient reasoning pipeline, deployed cleanly on Vercel.'
+      : idx === 1
+        ? 'Modular React storytelling frontend with choreographed GSAP/motion reveals and responsive track discovery.'
+        : idx === 2
+          ? 'Multi-stage prompt orchestration pipeline converting raw briefs into typed specs, flows, and milestone plans.'
+          : 'Extensible modular monument registry integrated into the BHOWMAVERSE 3D spline scene.',
+}));
+
+const PUBLISHED_REPOS = new Set<string>([
+  'ai-code-documentation-generator',
+  'ai-cyber-threat-detection',
+  'ai-data-analyst-agent',
+  'ai-research-assistant',
+  'autonomous-multi-agent-system',
+  'context-aware-autocomplete',
+  'conversational-sql-generator',
+  'digital-twin-simulation',
+  'document-scanner-digitizer',
+  'fake-news-detection-system',
+]);
+
+const GH = (repo: string) =>
+  PUBLISHED_REPOS.has(repo) ? `https://github.com/bhowmay-tech/${repo}` : undefined;
+
+const STATUS_FOR = (repo: string) =>
+  PUBLISHED_REPOS.has(repo) ? 'Published · Tested' : 'Built & Tested · Pending Push';
+
+export const MINOR_PROJECTS: EcosystemProject[] = [
+  {
+    id: 'pdf-qa', number: '01', code: 'MINOR 01', tier: 'minor', repoName: 'pdf-question-answering-system',
+    title: 'PDF Question Answering System', category: 'Document AI', year: '2026', status: STATUS_FOR('pdf-question-answering-system'),
+    tagline: 'TF-IDF chunk retrieval and extractive Q&A with exact source citations.',
+    description: 'Parses raw PDF text streams, splits documents into overlapping semantic chunks, ranks passages via TF-IDF cosine similarity, and extracts grounded answer sentences.',
+    vision: 'Make long technical manuals and papers instantly queryable with verifiable citations.',
+    problem: 'Finding exact answers inside long PDFs and lecture notes wastes hours of manual Ctrl+F scanning.',
+    solution: 'Overlapping chunker + TF-IDF cosine retriever + extractive sentence scorer with optional external LLM API hook.',
+    architecture: 'Interactive Web UI → Node.js REST API → TF-IDF Chunk Retriever → Local Extractive QA Engine.',
+    technologies: ['Node.js', 'TF-IDF', 'PDF Parsing', 'REST API', 'JavaScript'],
+    features: ['PDF text-stream parser', 'Overlapping 48-word chunker', 'Ranked cosine-similarity citations', 'Confidence scoring'],
+    githubUrl: GH('pdf-question-answering-system'), palette: ['#121822', '#e0b882', '#8cb3d9'], plateStyle: 'dream', motif: 'doc', externalApiOptional: true,
+  },
+  {
+    id: 'ai-code-docs', number: '02', code: 'MINOR 02', tier: 'minor', repoName: 'ai-code-documentation-generator',
+    title: 'AI Code Documentation Generator', category: 'Developer Tools', year: '2026', status: STATUS_FOR('ai-code-documentation-generator'),
+    tagline: 'Static parser generating JSDoc, Python docstrings, complexity metrics & Markdown docs.',
+    description: 'Extracts functions, classes, parameter lists, return hints, and cyclomatic complexity estimates from JS/TS and Python code.',
+    vision: 'Keep every codebase self-documenting without slowing shipping velocity.',
+    problem: 'Fast-moving projects routinely ship undocumented functions and classes that slow onboarding.',
+    solution: 'Dual-language static signature analyzer producing ready-to-paste annotations and Markdown API references.',
+    architecture: 'Dual-Pane Code Editor → Static AST-style Regex Parser → Markdown & JSDoc Formatter.',
+    technologies: ['Node.js', 'Static Analysis', 'Markdown', 'REST API', 'JavaScript'],
+    features: ['JS/TS & Python symbol extraction', 'Cyclomatic complexity estimate', 'Inline JSDoc/docstring generator', 'Markdown export'],
+    githubUrl: GH('ai-code-documentation-generator'), palette: ['#0f1622', '#8cb3d9', '#e0b882'], plateStyle: 'dream', motif: 'doc', externalApiOptional: true,
+  },
+  {
+    id: 'prompt-toolkit', number: '03', code: 'MINOR 03', tier: 'minor', repoName: 'prompt-engineering-toolkit',
+    title: 'Prompt Engineering & Testing Toolkit', category: 'AI Engineering', year: '2026', status: STATUS_FOR('prompt-engineering-toolkit'),
+    tagline: 'Template compiler, token estimator, 5-axis rubric scorer & A/B prompt comparator.',
+    description: 'Interpolates {{variable}} templates, estimates token counts and cost, grades prompts across 5 quality dimensions, and compares Variant A vs B.',
+    vision: 'Turn prompt engineering from guesswork into a measurable engineering discipline.',
+    problem: 'Prompt edits are often ad-hoc and unmeasured, making quality and token cost hard to compare.',
+    solution: 'Deterministic rubric evaluator scoring role, objective, format, constraints, and examples with actionable tips.',
+    architecture: 'Side-by-Side Studio UI → Template Compiler → 5-Axis Heuristic Evaluator → Token Cost Estimator.',
+    technologies: ['Node.js', 'Prompt Eval', 'Templates', 'REST API', 'JavaScript'],
+    features: ['Variable interpolation & validation', 'Token & cost estimator', '5-axis 0-100 rubric score', 'A/B winner comparator'],
+    githubUrl: GH('prompt-engineering-toolkit'), palette: ['#161310', '#e0b882', '#8ec4c0'], plateStyle: 'originate', motif: 'bars',
+  },
+  {
+    id: 'sentiment-platform', number: '04', code: 'MINOR 04', tier: 'minor', repoName: 'sentiment-analysis-platform',
+    title: 'Advanced Sentiment Analysis Platform', category: 'NLP', year: '2026', status: STATUS_FOR('sentiment-analysis-platform'),
+    tagline: 'Negation-aware polarity, subjectivity, 5 emotion channels & sentence heatmap.',
+    description: 'Analyzes text with negation windows ("not bad" → positive), intensifier scaling, emotion channel profiling, and sentence-level polarity breakdowns.',
+    vision: 'Reveal subtle emotional nuance across feedback beyond naive keyword counting.',
+    problem: 'Simple positive/negative word counts misclassify negations and flatten multi-sentence tone shifts.',
+    solution: 'Context-window lexicon analyzer outputting polarity (-1 to +1), subjectivity, emotions, and sentence heatmap.',
+    architecture: 'Text Analyzer UI → Negation/Intensifier Pipeline → Emotion Aggregator → Sentence Heatmap Renderer.',
+    technologies: ['Node.js', 'NLP', 'Lexicon Scoring', 'REST API', 'Data Viz'],
+    features: ['Negation inversion window', 'Intensifier scaling', '5-channel emotion profile', 'Sentence polarity heatmap'],
+    githubUrl: GH('sentiment-analysis-platform'), palette: ['#0c1a1c', '#8ec4c0', '#e0b882'], plateStyle: 'derma', motif: 'wave',
+  },
+  {
+    id: 'fake-news', number: '05', code: 'MINOR 05', tier: 'minor', repoName: 'fake-news-detection-system',
+    title: 'Fake News Detection System', category: 'Trust & Safety AI', year: '2026', status: STATUS_FOR('fake-news-detection-system'),
+    tagline: 'Explainable credibility analyzer inspecting sensationalism, attribution & clickbait.',
+    description: 'Evaluates headlines and bodies across six weighted linguistic risk signals to produce an explainable 0–100 credibility score.',
+    vision: 'Empower readers to inspect why a story looks trustworthy or suspicious.',
+    problem: 'Misinformation relies on emotionally charged phrasing, punctuation abuse, and missing attribution.',
+    solution: 'Transparent rule-weighted analyzer scoring clickbait lexicons, ALL-CAPS density, citations, quotes, and numbers.',
+    architecture: 'Article Inspector UI → Linguistic Feature Extractor → Weighted Risk Scorer → Signal Breakdown.',
+    technologies: ['Node.js', 'NLP Heuristics', 'Explainable AI', 'REST API', 'JavaScript'],
+    features: ['Explainable 0-100 credibility score', 'Sensational lexicon detector', 'Source attribution bonus', 'Low/Med/High risk bands'],
+    githubUrl: GH('fake-news-detection-system'), palette: ['#1b1111', '#d97e73', '#e0b882'], plateStyle: 'originate', motif: 'shield',
+  },
+  {
+    id: 'ner-extract', number: '06', code: 'MINOR 06', tier: 'minor', repoName: 'named-entity-recognition',
+    title: 'Named Entity Recognition & Extraction', category: 'NLP', year: '2026', status: STATUS_FOR('named-entity-recognition'),
+    tagline: 'Extracts PERSON, ORG, LOCATION, DATE, EMAIL, URL, MONEY & TECH entity spans.',
+    description: 'Combines structured regex detectors, contextual gazetteers, and overlap resolution to extract typed entity spans with exportable JSON.',
+    vision: 'Convert messy raw text into clean, queryable structured knowledge instantly.',
+    problem: 'Dates, contacts, organizations, and amounts lie buried inside unstructured emails and notes.',
+    solution: 'Multi-pass entity span extractor returning grouped deduplicated entities and exact character offsets.',
+    architecture: 'Document UI → Multi-Pattern NER Extractor → Overlap Resolver → JSON Grouper.',
+    technologies: ['Node.js', 'NLP', 'Pattern Extraction', 'JSON Schema', 'REST API'],
+    features: ['8 typed entity classes', 'Overlap-safe span resolution', 'Grouped entity summary', 'JSON export'],
+    githubUrl: GH('named-entity-recognition'), palette: ['#0e1520', '#8cb3d9', '#8ec4c0'], plateStyle: 'dream', motif: 'nodes',
+  },
+  {
+    id: 'movie-rec', number: '07', code: 'MINOR 07', tier: 'minor', repoName: 'movie-recommendation-engine',
+    title: 'Movie Recommendation Engine', category: 'Recommender Systems', year: '2026', status: STATUS_FOR('movie-recommendation-engine'),
+    tagline: 'Content-based cosine similarity film recommender with mood & director weighting.',
+    description: 'Encodes a curated 24-film catalog into weighted feature vectors and ranks matches with transparent shared-attribute explanations.',
+    vision: 'Surface films that genuinely match your taste, pacing, and mood.',
+    problem: 'Generic top-10 popularity lists overlook auteur style, themes, and mood compatibility.',
+    solution: 'Weighted vector cosine-similarity engine combining genres, mood keywords, directors, and ratings.',
+    architecture: 'Discovery UI → Feature Vector Encoder → Cosine Similarity Ranker → Explainability Engine.',
+    technologies: ['Node.js', 'Cosine Similarity', 'Vector Search', 'REST API', 'JavaScript'],
+    features: ['24-film curated vector catalog', 'Mood keyword boosting', 'Genre filtering', '"Why recommended" tags'],
+    githubUrl: GH('movie-recommendation-engine'), palette: ['#161310', '#d8c29d', '#8cb3d9'], plateStyle: 'originate', motif: 'orbit',
+  },
+  {
+    id: 'expense-tracker', number: '08', code: 'MINOR 08', tier: 'minor', repoName: 'smart-expense-tracker',
+    title: 'Smart Expense Tracker', category: 'FinTech & Analytics', year: '2026', status: STATUS_FOR('smart-expense-tracker'),
+    tagline: 'Auto-categorizing expense ledger with burn-rate forecasting & budget alerts.',
+    description: 'Full CRUD transaction tracker with automatic category classification, category progress bars, monthly budget utilization, and end-of-month projection.',
+    vision: 'Make personal cashflow effortless, visual, and proactive.',
+    problem: 'Manual budgeting spreadsheets fail because categorization and forecasting take too much friction.',
+    solution: 'REST ledger API pairing rule-based auto-categorization with daily burn-rate forecast warnings.',
+    architecture: 'Analytics UI → CRUD Expense API → Auto-Classifier → Burn-Rate Forecast Engine.',
+    technologies: ['Node.js', 'REST API', 'FinTech Logic', 'Data Viz', 'JavaScript'],
+    features: ['CRUD transactions API', 'Keyword auto-categorization', 'End-of-month burn projection', 'Budget alerts'],
+    githubUrl: GH('smart-expense-tracker'), palette: ['#0c1a1c', '#8ec4c0', '#e0b882'], plateStyle: 'derma', motif: 'bars',
+  },
+  {
+    id: 'doc-scanner', number: '09', code: 'MINOR 09', tier: 'minor', repoName: 'document-scanner-digitizer',
+    title: 'Document Scanner & Digitizer', category: 'Computer Vision', year: '2026', status: STATUS_FOR('document-scanner-digitizer'),
+    tagline: 'Otsu adaptive B&W thresholding, grayscale, contrast & downloadable scan PNG.',
+    description: 'Client-side HTML5 Canvas digitization pipeline featuring automatic Otsu luminance thresholding, contrast slider, sample receipt, and PNG export.',
+    vision: 'Turn dim phone photos of notes and receipts into crisp OCR-ready scans locally.',
+    problem: 'Handheld document photos suffer from uneven shadows, low contrast, and muddy backgrounds.',
+    solution: 'Histogram-based Otsu binarization + dynamic contrast stretching running 100% privately in the browser.',
+    architecture: 'Upload / Sample Canvas → Luminance Histogram → Otsu Threshold Engine → Digitized PNG Export.',
+    technologies: ['Node.js', 'HTML5 Canvas', 'Otsu Algorithm', 'Computer Vision', 'REST API'],
+    features: ['Auto Otsu threshold math', 'Adaptive B&W / Grayscale modes', 'Real photo upload support', 'Instant PNG export'],
+    githubUrl: GH('document-scanner-digitizer'), palette: ['#101620', '#8cb3d9', '#e0b882'], plateStyle: 'dream', motif: 'grid',
+  },
+  {
+    id: 'gesture-control', number: '10', code: 'MINOR 10', tier: 'minor', repoName: 'gesture-control-interface',
+    title: 'Gesture Control Interface', category: 'HCI & Vision', year: '2026', status: STATUS_FOR('gesture-control-interface'),
+    tagline: 'Motion-vector gesture classifier for swipe, orbit & dwell touchless controls.',
+    description: 'Tracks sliding-window 2D trajectories to recognize Swipe Left/Right/Up/Down, Circular Orbit, and Dwell Hold actions driving a live target card.',
+    vision: 'Make interfaces respond fluidly to natural motion without physical clicks.',
+    problem: 'Touchless presentations and spatial apps need reliable, low-latency trajectory classification.',
+    solution: 'Vector displacement vs path-length classifier powering slide and zoom actions via interactive Canvas pad.',
+    architecture: 'Canvas Trajectory Pad → Sliding-Window Classifier → Action Dispatcher & Event Log.',
+    technologies: ['Node.js', 'Motion Vectors', 'HTML5 Canvas', 'HCI', 'REST API'],
+    features: ['4 directional swipes', 'Circle / Orbit & Dwell Hold', 'Live slide & zoom control', 'Action telemetry log'],
+    githubUrl: GH('gesture-control-interface'), palette: ['#15120e', '#e0b882', '#8ec4c0'], plateStyle: 'originate', motif: 'wave',
+  },
+  {
+    id: 'smart-qr', number: '11', code: 'MINOR 11', tier: 'minor', repoName: 'smart-qr-code-scanner',
+    title: 'Smart QR Code Scanner', category: 'Utility & Security', year: '2026', status: STATUS_FOR('smart-qr-code-scanner'),
+    tagline: 'QR payload classifier, phishing URL safety audit & deterministic SVG matrix preview.',
+    description: 'Classifies URL, WiFi, UPI, Email, Phone, and vCard payloads while checking for insecure HTTP, IP hosts, shorteners, and homograph domains.',
+    vision: 'Let users know where a QR code leads — and whether it is safe — before tapping.',
+    problem: 'Blindly opening QR links exposes users to phishing redirects and suspicious payment URIs.',
+    solution: 'Security heuristic auditor paired with structured field parsing and crisp SVG matrix generation.',
+    architecture: 'Payload Input → Type Classifier → Phishing Heuristic Auditor → SVG Matrix Renderer.',
+    technologies: ['Node.js', 'Security Heuristics', 'SVG Matrix', 'REST API', 'JavaScript'],
+    features: ['6 QR payload types', 'Phishing & IP-host warnings', 'Deterministic SVG matrix', 'Parsed field JSON'],
+    githubUrl: GH('smart-qr-code-scanner'), palette: ['#0c1a1c', '#8ec4c0', '#8cb3d9'], plateStyle: 'derma', motif: 'grid',
+  },
+  {
+    id: 'meeting-insights', number: '12', code: 'MINOR 12', tier: 'minor', repoName: 'meeting-transcription-insights',
+    title: 'Meeting Transcription & Insights', category: 'Productivity AI', year: '2026', status: STATUS_FOR('meeting-transcription-insights'),
+    tagline: 'Speaker diarization parser, talk-time bars, action items, owners & decisions.',
+    description: 'Parses speaker-labeled transcripts to compute talk-time ratios, extract action items with owners and due dates, and surface confirmed decisions.',
+    vision: 'Turn every meeting transcript into crisp accountability in seconds.',
+    problem: 'Important decisions and follow-ups disappear inside long, unorganized meeting notes.',
+    solution: 'Structured turn parser extracting owners, deadlines, decisions, and balanced participation metrics.',
+    architecture: 'Transcript Editor → Speaker Turn Parser → Action/Decision Extractor → Participation Chart.',
+    technologies: ['Node.js', 'NLP Extraction', 'Diarization', 'REST API', 'JavaScript'],
+    features: ['Speaker talk-ratio bars', 'Action item & owner detection', 'Deadline extraction', 'Decision log'],
+    githubUrl: GH('meeting-transcription-insights'), palette: ['#161310', '#e0b882', '#8cb3d9'], plateStyle: 'originate', motif: 'bars',
+  },
+  {
+    id: 'smart-autocomplete', number: '13', code: 'MINOR 13', tier: 'minor', repoName: 'context-aware-autocomplete',
+    title: 'Context-Aware Smart Autocomplete', category: 'Language Modeling', year: '2026', status: STATUS_FOR('context-aware-autocomplete'),
+    tagline: 'Trainable Trie + Bigram/Trigram Markov model predicting next words with confidence.',
+    description: 'Indexes custom domain text into unigram, bigram, and trigram probability tables to predict context-aware prefix completions with confidence bars.',
+    vision: 'Demonstrate transparent classical language modeling right in the browser.',
+    problem: 'Plain prefix lookups ignore preceding context words and return repetitive suggestions.',
+    solution: 'Smoothed Trigram > Bigram > Unigram weighted predictor trainable live on any custom corpus.',
+    architecture: 'Live Editor → Custom Corpus Trainer → N-Gram Markov Tables → Ranked Confidence UI.',
+    technologies: ['Node.js', 'Trie', 'N-Gram Markov', 'REST API', 'JavaScript'],
+    features: ['Trigram context priority', 'Live custom corpus retraining', 'Confidence percentage bars', 'Click-to-complete UI'],
+    githubUrl: GH('context-aware-autocomplete'), palette: ['#0f1622', '#8cb3d9', '#c8d6e6'], plateStyle: 'dream', motif: 'nodes',
+  },
+  {
+    id: 'job-matching', number: '14', code: 'MINOR 14', tier: 'minor', repoName: 'job-matching-recommendation',
+    title: 'Job Matching & Recommendation System', category: 'Career AI', year: '2026', status: STATUS_FOR('job-matching-recommendation'),
+    tagline: 'Weighted skill-taxonomy matcher ranking roles with exact skill-gap guidance.',
+    description: 'Scores candidate skills against role requirements (75% required / 25% nice-to-have), highlighting matched strengths and exact missing skills.',
+    vision: 'Help builders focus learning on the highest-leverage skills for target roles.',
+    problem: 'Keyword-heavy job boards hide actual fit strength and actionable skill gaps.',
+    solution: 'Transparent weighted taxonomy ranker outputting sorted fit scores and missing requirement pills.',
+    architecture: 'Skill Profile UI → Taxonomy Normalizer → Weighted Fit Scorer → Gap Breakdown Cards.',
+    technologies: ['Node.js', 'Weighted Ranking', 'Taxonomy', 'REST API', 'JavaScript'],
+    features: ['75/25 weighted fit scoring', 'Curated tech role catalog', 'Matched vs missing tags', 'Custom skill editor'],
+    githubUrl: GH('job-matching-recommendation'), palette: ['#161310', '#e0b882', '#8ec4c0'], plateStyle: 'originate', motif: 'bars',
+  },
+  {
+    id: 'time-series', number: '15', code: 'MINOR 15', tier: 'minor', repoName: 'time-series-forecasting-dashboard',
+    title: 'Time Series Forecasting Dashboard', category: 'Data Science', year: '2026', status: STATUS_FOR('time-series-forecasting-dashboard'),
+    tagline: 'Holt double exponential smoothing, RMSE/MAPE backtest & residual anomaly detection.',
+    description: 'Computes multi-step level+trend forecasts, evaluates RMSE/MAPE accuracy, flags detrended z-score anomalies, and renders responsive SVG charts.',
+    vision: 'Make statistical trend forecasting intuitive and visually transparent.',
+    problem: 'Noisy KPI streams hide true momentum and disguise sudden spikes or drops.',
+    solution: 'Holt double exponential smoothing engine with detrended residual z-score anomaly markers.',
+    architecture: 'Series Input UI → Holt Smoothing Engine → Backtest Evaluator → SVG Trend Chart.',
+    technologies: ['Node.js', 'Holt Smoothing', 'Statistics', 'SVG Charts', 'REST API'],
+    features: ['Multi-step Holt forecast', 'RMSE & MAPE accuracy KPIs', 'Residual z-score anomalies', 'Custom series input'],
+    githubUrl: GH('time-series-forecasting-dashboard'), palette: ['#0f1622', '#8cb3d9', '#e0b882'], plateStyle: 'dream', motif: 'wave',
+  },
+];
+
+export const MAJOR_PROJECTS: EcosystemProject[] = [
+  {
+    id: 'multi-agent', number: '01', code: 'MAJOR 01', tier: 'major', repoName: 'autonomous-multi-agent-system',
+    title: 'Autonomous Multi-Agent Task Automation System', category: 'Agentic AI', year: '2026', status: STATUS_FOR('autonomous-multi-agent-system'),
+    tagline: 'DAG orchestrator coordinating Planner, Researcher, Architect, Builder & Reviewer agents.',
+    description: 'Decomposes objectives into a cycle-checked directed acyclic graph (DAG), executes specialized agent stages sequentially with artifact passing, and renders a live waterfall trace.',
+    vision: 'Coordinate specialized AI agents like a disciplined engineering squad.',
+    problem: 'Single monolithic prompts fail on complex multi-stage goals requiring planning and verification.',
+    solution: 'Topological DAG scheduler managing 5 agent roles with state transitions and artifact lineage.',
+    architecture: 'Objective UI → DAG Planner & Cycle Guard → Topological Executor → Agent Trace Waterfall.',
+    technologies: ['Node.js', 'DAG Orchestration', 'Multi-Agent AI', 'REST API', 'JavaScript'],
+    features: ['Cycle-guarded DAG scheduler', '5 specialized agent roles', 'Artifact handoff lineage', 'Waterfall timing HUD'],
+    githubUrl: GH('autonomous-multi-agent-system'), palette: ['#16120c', '#e0b882', '#8cb3d9'], plateStyle: 'originate', motif: 'nodes', externalApiOptional: true,
+  },
+  {
+    id: 'ai-research', number: '02', code: 'MAJOR 02', tier: 'major', repoName: 'ai-research-assistant',
+    title: 'AI Research Assistant with Web Intelligence', category: 'Research AI', year: '2026', status: STATUS_FOR('ai-research-assistant'),
+    tagline: 'BM25 multi-source evidence ranking, claim corroboration & cited research briefs.',
+    description: 'Indexes multiple sources using true BM25 scoring (saturation + length normalization), checks cross-source corroboration, and synthesizes cited executive briefs.',
+    vision: 'Accelerate deep technical research without sacrificing source accountability.',
+    problem: 'Manually cross-checking findings across scattered articles and papers is slow and error-prone.',
+    solution: 'BM25 retrieval + corroboration checker + structured cited brief synthesizer with live custom source indexing.',
+    architecture: 'Query Console → BM25 Indexer → Cross-Source Corroborator → Cited Brief Composer.',
+    technologies: ['Node.js', 'BM25', 'Citation Engine', 'REST API', 'JavaScript'],
+    features: ['True BM25 scorer', 'Multi-source corroboration check', 'Custom source indexing API', 'Cited executive brief'],
+    githubUrl: GH('ai-research-assistant'), palette: ['#0e1522', '#8cb3d9', '#8ec4c0'], plateStyle: 'dream', motif: 'nodes', externalApiOptional: true,
+  },
+  {
+    id: 'data-analyst', number: '03', code: 'MAJOR 03', tier: 'major', repoName: 'ai-data-analyst-agent',
+    title: 'AI Data Analyst Agent', category: 'Autonomous Analytics', year: '2026', status: STATUS_FOR('ai-data-analyst-agent'),
+    tagline: 'Autonomous CSV profiler inferring schemas, IQR outliers, Pearson correlations & NL Q&A.',
+    description: 'Parses CSV datasets, infers column types, computes summary stats, flags IQR outliers, calculates pairwise Pearson correlation coefficients, and answers analytical questions.',
+    vision: 'Give every builder an instant first-pass analyst for raw CSV datasets.',
+    problem: 'Every new dataset demands repetitive profiling, outlier, and correlation boilerplate.',
+    solution: 'Automated EDA agent combining statistical profiling with natural-language question routing.',
+    architecture: 'CSV Upload/Editor → Schema & Stat Profiler → Pearson/IQR Engine → NL Insight Router.',
+    technologies: ['Node.js', 'Statistics', 'Pearson r / IQR', 'REST API', 'JavaScript'],
+    features: ['Auto numeric/categorical inference', 'IQR outlier flagging', 'Pairwise Pearson correlations', 'NL Q&A insight router'],
+    githubUrl: GH('ai-data-analyst-agent'), palette: ['#16130e', '#e0b882', '#8ec4c0'], plateStyle: 'originate', motif: 'bars',
+  },
+  {
+    id: 'multimodal-doc', number: '04', code: 'MAJOR 04', tier: 'major', repoName: 'multimodal-document-intelligence',
+    title: 'Multimodal Document Intelligence Platform', category: 'Document AI', year: '2026', status: STATUS_FOR('multimodal-document-intelligence'),
+    tagline: 'Classifies invoices & specs, extracts key-value fields & normalizes tables to JSON.',
+    description: 'Auto-detects document types (Invoice, Contract, Tech Spec, Report), extracts structured key-value metadata, and converts Markdown/pipe tables into validated JSON arrays.',
+    vision: 'Bridge messy human documents and clean downstream software APIs.',
+    problem: 'Real business documents blend prose, metadata fields, totals, and tabular line items.',
+    solution: 'Multi-pass document classifier + key-value field parser + pipe-table-to-JSON normalizer.',
+    architecture: 'Document Stage → Layout Classifier → KV Field Extractor → Table-to-JSON Normalizer.',
+    technologies: ['Node.js', 'Document AI', 'Table Parsing', 'JSON Schema', 'REST API'],
+    features: ['Document type classification', 'Key-value metadata extraction', 'Pipe table → JSON normalization', 'Schema preview'],
+    githubUrl: GH('multimodal-document-intelligence'), palette: ['#0f1622', '#8cb3d9', '#e0b882'], plateStyle: 'dream', motif: 'doc', externalApiOptional: true,
+  },
+  {
+    id: 'object-tracking', number: '05', code: 'MAJOR 05', tier: 'major', repoName: 'real-time-object-detection',
+    title: 'Real-Time Object Detection & Tracking System', category: 'Computer Vision', year: '2026', status: STATUS_FOR('real-time-object-detection'),
+    tagline: 'IoU bounding-box tracker with persistent track IDs, velocity vectors & dwell alerts.',
+    description: 'Matches detections across frames using Intersection-over-Union (IoU), maintains persistent IDs with velocity vectors, and tracks geofenced zone-entry alerts in a 60fps canvas HUD.',
+    vision: 'Bring reliable persistent identity tracking and spatial analytics to live video streams.',
+    problem: 'Stateless frame detectors lose object identity between frames, breaking counting and analytics.',
+    solution: 'Greedy IoU matching tracker + live canvas simulation HUD with velocity arrows and dwell zones.',
+    architecture: '60fps Canvas HUD → Detection Stream → IoU Track Matcher → Zone Alert Telemetry.',
+    technologies: ['Node.js', 'IoU Tracking', 'HTML5 Canvas', 'Computer Vision', 'REST API'],
+    features: ['Exact IoU overlap matching', 'Persistent track IDs & velocity', 'Geofenced zone alerts', '60fps live canvas HUD'],
+    githubUrl: GH('real-time-object-detection'), palette: ['#0c1a1c', '#8ec4c0', '#e0b882'], plateStyle: 'derma', motif: 'nodes',
+  },
+  {
+    id: 'virtual-tryon', number: '06', code: 'MAJOR 06', tier: 'major', repoName: 'virtual-try-on-system',
+    title: 'Virtual Try-On Fashion System', category: 'Fashion & Vision AI', year: '2026', status: STATUS_FOR('virtual-try-on-system'),
+    tagline: 'Interactive canvas try-on studio with color tinting, fit sizing math & PNG export.',
+    description: 'Supports local portrait upload or studio mannequin silhouette, live garment overlay transforms (blazer, jacket, tee), color tinting, chest/height size recommendation, and PNG export.',
+    vision: 'Make exploring outfits, silhouettes, and fit proportions playful and instant.',
+    problem: 'Online fashion buyers struggle to preview garment cuts, colors, and sizes on their frame.',
+    solution: 'Private client-side Canvas compositing studio paired with a chest/height fit recommendation API.',
+    architecture: 'Try-On Canvas Stage → Garment Transform & Tint Layer → Fit Size API → PNG Export.',
+    technologies: ['Node.js', 'HTML5 Canvas', 'Image Compositing', 'Fit API', 'JavaScript'],
+    features: ['Blazer / Jacket / Tee overlays', 'Live color tint & transforms', 'Body-proportion size recommender', 'Private local photo upload'],
+    githubUrl: GH('virtual-try-on-system'), palette: ['#16120e', '#e0b882', '#8cb3d9'], plateStyle: 'originate', motif: 'grid',
+  },
+  {
+    id: 'nl2sql', number: '07', code: 'MAJOR 07', tier: 'major', repoName: 'conversational-sql-generator',
+    title: 'Conversational SQL Query Generator', category: 'Data & NL2SQL AI', year: '2026', status: STATUS_FOR('conversational-sql-generator'),
+    tagline: 'Natural-language-to-SQL compiler with read-only guard & live relational execution.',
+    description: 'Compiles plain-English analytics requests against a typed schema, blocks destructive SQL commands (DROP/DELETE/UPDATE), and runs queries against live in-memory records.',
+    vision: 'Democratize safe, transparent data querying for every team member.',
+    problem: 'Non-technical users struggle to write accurate SQL without risking destructive operations.',
+    solution: 'Schema-aware NL2SQL compiler wrapped in a strict read-only SELECT validator and instant result table.',
+    architecture: 'NL Query Box → NL2SQL Compiler → Read-Only Safety Guard → Relational Executor → Table UI.',
+    technologies: ['Node.js', 'NL2SQL', 'SQL Safety Guard', 'REST API', 'JavaScript'],
+    features: ['Plain-English → SQL compiler', 'Blocks DROP/DELETE/UPDATE', 'Live in-memory execution', 'Formatted result table'],
+    githubUrl: GH('conversational-sql-generator'), palette: ['#0f1622', '#8cb3d9', '#e0b882'], plateStyle: 'dream', motif: 'doc',
+  },
+  {
+    id: 'cyber-siem', number: '08', code: 'MAJOR 08', tier: 'major', repoName: 'ai-cyber-threat-detection',
+    title: 'AI-Powered Cyber Threat Detection Platform', category: 'Cybersecurity AI', year: '2026', status: STATUS_FOR('ai-cyber-threat-detection'),
+    tagline: 'HTTP log SIEM detecting SQLi, XSS, traversal, brute-force spikes & IP risk posture.',
+    description: 'Scans server access/auth logs for OWASP attack signatures and per-IP brute-force bursts, assigning severity risk scores and actionable containment playbooks.',
+    vision: 'Surface real intrusion attempts instantly from noisy production log streams.',
+    problem: 'Active attacks blend easily inside thousands of routine HTTP access log lines.',
+    solution: 'Pattern + burst SIEM engine delivering prioritized triage alerts and remediation steps.',
+    architecture: 'Log Stream UI → Signature Matcher & IP Rate Counter → Risk Scorer → Incident Playbook.',
+    technologies: ['Node.js', 'SIEM', 'OWASP Detection', 'REST API', 'JavaScript'],
+    features: ['SQLi, XSS & Path Traversal rules', 'Brute-force burst detector', 'CRITICAL/HIGH/MED posture', 'Containment playbooks'],
+    githubUrl: GH('ai-cyber-threat-detection'), palette: ['#1c1111', '#d97e73', '#e0b882'], plateStyle: 'originate', motif: 'shield',
+  },
+  {
+    id: 'federated-ml', number: '09', code: 'MAJOR 09', tier: 'major', repoName: 'federated-learning-system',
+    title: 'Federated Learning System', category: 'Privacy-Preserving ML', year: '2026', status: STATUS_FOR('federated-learning-system'),
+    tagline: 'Real decentralized FedAvg logistic-regression SGD with differential privacy noise.',
+    description: 'Trains independent local SGD models across N non-IID decentralized client nodes, adds configurable Gaussian DP noise, aggregates global weights via FedAvg, and plots live convergence.',
+    vision: 'Prove collaborative ML intelligence does not require centralizing private user data.',
+    problem: 'Uploading sensitive medical, financial, or personal records to a central server creates privacy risk.',
+    solution: 'Multi-client FedAvg mathematical simulation showing real accuracy & loss convergence curves.',
+    architecture: 'Config UI → N Local SGD Clients → DP Noise Injection → FedAvg Aggregator → SVG Curve.',
+    technologies: ['Node.js', 'FedAvg ML', 'Differential Privacy', 'SVG Charts', 'REST API'],
+    features: ['Real FedAvg weight averaging', 'Cross-entropy loss & accuracy', 'Gaussian DP noise slider', 'Live convergence SVG'],
+    githubUrl: GH('federated-learning-system'), palette: ['#0c1a1c', '#8ec4c0', '#8cb3d9'], plateStyle: 'derma', motif: 'nodes',
+  },
+  {
+    id: 'digital-twin', number: '10', code: 'MAJOR 10', tier: 'major', repoName: 'digital-twin-simulation',
+    title: 'Digital Twin Simulation Platform', category: 'Cyber-Physical Systems', year: '2026', status: STATUS_FOR('digital-twin-simulation'),
+    tagline: 'Physics-informed thermal, vibration & power twin with fault injection & RUL prediction.',
+    description: 'Simulates thermal cooling, load power, vibration wear, and predictive Remaining Useful Life (RUL) across Normal, Overheat, Bearing Wear, and Load Spike fault scenarios.',
+    vision: 'Predict failures digitally before they happen to real machines.',
+    problem: 'Unmonitored thermal and vibration degradation causes costly unexpected equipment downtime.',
+    solution: 'Differential state physics simulator estimating live Health Index, alerts, and RUL hours.',
+    architecture: 'Fault & Load Controls → Differential Physics Engine → RUL Predictor → Telemetry SVG HUD.',
+    technologies: ['Node.js', 'Physics Simulation', 'Predictive RUL', 'SVG Telemetry', 'REST API'],
+    features: ['Thermal & vibration physics loop', '3 injectable fault scenarios', 'Predictive Health & RUL KPIs', 'Live SVG telemetry'],
+    githubUrl: GH('digital-twin-simulation'), palette: ['#16130e', '#e0b882', '#8cb3d9'], plateStyle: 'originate', motif: 'wave',
+  },
+];
+
+export const ALL_ECOSYSTEM_PROJECTS: EcosystemProject[] = [
+  ...FEATURED_ECOSYSTEM,
+  ...MAJOR_PROJECTS,
+  ...MINOR_PROJECTS,
+];
+
+export const ECOSYSTEM_STATS = {
+  totalNew: MINOR_PROJECTS.length + MAJOR_PROJECTS.length,
+  minorCount: MINOR_PROJECTS.length,
+  majorCount: MAJOR_PROJECTS.length,
+  featuredCount: FEATURED_ECOSYSTEM.length,
+};

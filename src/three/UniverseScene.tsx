@@ -218,7 +218,11 @@ export function UniverseScene({
         isActiveWorld={activeWorldIndex === 2}
         isMobile={isMobile}
       />
-      <WorldCreation onSelectProject={onSelectProject} activeProjectId={selectedProject?.id} />
+      <WorldCreation
+        onSelectProject={onSelectProject}
+        activeProjectId={selectedProject?.id}
+        isMobile={isMobile}
+      />
       <WorldNext isMobile={isMobile} />
 
       {/* Subtle cinematic post-processing */}

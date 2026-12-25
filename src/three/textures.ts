@@ -428,6 +428,105 @@ export function createProjectPlateTexture(
   return tex;
 }
 
+/** Crisp, lightweight gallery plate texture for all 29 3D monoliths inside World 04 */
+export function createEcosystemMonolithTexture(
+  code: string,
+  title: string,
+  category: string,
+  tier: 'featured' | 'major' | 'minor',
+  palette: [string, string, string],
+  isLive: boolean
+): THREE.CanvasTexture {
+  const [canvas, ctx] = createCanvas(384, 512);
+  const [bg, accent, accent2] = palette;
+  const tierColor = tier === 'featured' ? '#f2f0eb' : tier === 'major' ? '#e0b882' : '#8cb3d9';
+
+  const grad = ctx.createLinearGradient(0, 0, 384, 512);
+  grad.addColorStop(0, bg);
+  grad.addColorStop(0.55, '#090d14');
+  grad.addColorStop(1, '#05070b');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 384, 512);
+
+  // Subtle ambient radial halo
+  const halo = ctx.createRadialGradient(210, 210, 12, 210, 210, 190);
+  halo.addColorStop(0, `${accent}44`);
+  halo.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, 384, 512);
+
+  // Top tier crown bar
+  ctx.fillStyle = tierColor;
+  ctx.fillRect(0, 0, 384, tier === 'featured' ? 9 : 6);
+
+  // Outer gallery hairline
+  ctx.strokeStyle = 'rgba(242,240,235,0.22)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(16, 16, 352, 480);
+
+  // Minimal geometric center emblem
+  ctx.strokeStyle = `${accent}77`;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(192, 215, tier === 'featured' ? 76 : 62, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = `${accent2}55`;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(192, 215, tier === 'featured' ? 50 : 38, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = accent;
+  ctx.beginPath();
+  ctx.arc(192, 215, tier === 'featured' ? 14 : 10, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Header metadata
+  ctx.fillStyle = tierColor;
+  ctx.font = '700 17px monospace';
+  ctx.fillText(code, 30, 56);
+
+  if (isLive) {
+    ctx.fillStyle = '#6ee7b7';
+    ctx.beginPath();
+    ctx.arc(342, 49, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = 'rgba(242,240,235,0.62)';
+  ctx.font = '500 14px monospace';
+  ctx.fillText(category.toUpperCase().slice(0, 22), 30, 82);
+
+  // Wrapped project title
+  ctx.fillStyle = '#f2f0eb';
+  ctx.font = '800 30px sans-serif';
+  const words = title.split(' ');
+  const lines: string[] = [];
+  let current = '';
+  for (const w of words) {
+    const test = current ? `${current} ${w}` : w;
+    if (ctx.measureText(test).width > 316 && current) {
+      lines.push(current);
+      current = w;
+    } else {
+      current = test;
+    }
+  }
+  if (current) lines.push(current);
+  const shown = lines.slice(0, 3);
+  const startY = 426 - (shown.length - 1) * 34;
+  shown.forEach((ln, i) => ctx.fillText(ln, 30, startY + i * 34));
+
+  // Footer cue
+  ctx.fillStyle = tierColor;
+  ctx.font = '600 13px monospace';
+  ctx.fillText(isLive ? 'LIVE / PUBLISHED  →' : 'OPEN DOSSIER  →', 30, 474);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
 /** Monumental high-DPI luxury metallic "BHOWMAVERSE" hero backdrop wordmark texture */
 export function drawBrandBackdropCanvas(
   canvas: HTMLCanvasElement,

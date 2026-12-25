@@ -55,8 +55,11 @@ export function WorldNext({ isMobile }: { isMobile: boolean }) {
 
   return (
     <group position={[c.x, c.y, c.z]}>
-      {/* Colossal distant horizon portal */}
-      <group position={[0, 5.2, -46]}>
+      {/* Colossal distant horizon portal (scaled & lifted gracefully on portrait mobile) */}
+      <group
+        position={[0, isMobile ? 9.5 : 5.2, -46]}
+        scale={isMobile ? 0.68 : 1}
+      >
         <mesh ref={portalOuter}>
           <torusGeometry args={[20.5, 0.55, 20, 128]} />
           <meshStandardMaterial color="#b8c2cc" metalness={0.94} roughness={0.22} />
