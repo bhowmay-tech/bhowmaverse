@@ -50,6 +50,16 @@ const PUBLISHED_REPOS = new Set<string>([
   'digital-twin-simulation',
   'document-scanner-digitizer',
   'fake-news-detection-system',
+  'federated-learning-system',
+  'gesture-control-interface',
+  'job-matching-recommendation',
+  'meeting-transcription-insights',
+  'movie-recommendation-engine',
+  'multimodal-document-intelligence',
+  'named-entity-recognition',
+  'pdf-question-answering-system',
+  'prompt-engineering-toolkit',
+  'real-time-object-detection',
 ]);
 
 const GH = (repo: string) =>
