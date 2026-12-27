@@ -3658,6 +3658,20 @@ a {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(140, 179, 217, 0.16);
 }
 
+.tier-band-labs {
+  border-top: 3px solid #6ee7b7;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(110, 231, 183, 0.18);
+}
+
+.tier-band-labs .chamber-tier-kicker,
+.tier-band-labs .chamber-tier-count strong {
+  color: #6ee7b7;
+}
+
+.tier-band-labs .chamber-tier-title {
+  color: #c8f7e4;
+}
+
 .chamber-tier-head {
   display: flex;
   justify-content: space-between;

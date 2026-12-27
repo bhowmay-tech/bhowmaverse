@@ -13,6 +13,7 @@ import {
   type SkillNode,
 } from '../data/universe';
 import {
+  AI_LABS_PROJECTS,
   ALL_ECOSYSTEM_PROJECTS,
   ECOSYSTEM_STATS,
   FEATURED_ECOSYSTEM,
@@ -115,11 +116,19 @@ export function WorldStoryOverlay({
         count: ECOSYSTEM_STATS.minorCount,
         items: MINOR_PROJECTS.filter(match).sort(sorter),
       },
+      {
+        id: 'labs' as const,
+        kicker: 'TIER 04 · AI LABS (UNIFIED PORTAL)',
+        title: 'GAP-CLOSING AI & CS LABS',
+        subtitle: '8 new working apps in bhowmaverse-ai-labs covering XAI, MLOps, Security, Deepfake CV, DevOps, RL, IoT & Web3.',
+        count: ECOSYSTEM_STATS.labsCount,
+        items: AI_LABS_PROJECTS.filter(match).sort(sorter),
+      },
     ];
 
     return projTier === 'all'
       ? allTiers.filter((t) => t.items.length > 0)
-      : allTiers.filter((t) => t.id === projTier && t.items.length > 0);
+      : allTiers.filter((t) => (projTier === 'major' ? t.id === 'major' || t.id === 'labs' : t.id === projTier) && t.items.length > 0);
   }, [projTier, projQuery, projSort]);
 
   const scrollToAllProjects = () => {
@@ -475,7 +484,7 @@ export function WorldStoryOverlay({
                     <h3 className="chamber-collection-title">Flagship · Major · Minor</h3>
                   </div>
                   <span className="mono chamber-collection-count">
-                    {ECOSYSTEM_STATS.featuredCount} FLAGSHIP · {ECOSYSTEM_STATS.majorCount} MAJOR · {ECOSYSTEM_STATS.minorCount} MINOR
+                    {ECOSYSTEM_STATS.featuredCount} FLAGSHIP · {ECOSYSTEM_STATS.majorCount} MAJOR · {ECOSYSTEM_STATS.minorCount} MINOR · {ECOSYSTEM_STATS.labsCount} LABS
                   </span>
                 </div>
 
@@ -761,7 +770,7 @@ export function WorldStoryOverlay({
 
                 <footer className="open-archive-footer">
                   <span className="mono">
-                    {ECOSYSTEM_STATS.featuredCount} FLAGSHIP · {ECOSYSTEM_STATS.majorCount} MAJOR · {ECOSYSTEM_STATS.minorCount} MINOR · TOTAL {ALL_ECOSYSTEM_PROJECTS.length}
+                    {ECOSYSTEM_STATS.featuredCount} FLAGSHIP · {ECOSYSTEM_STATS.majorCount} MAJOR · {ECOSYSTEM_STATS.minorCount} MINOR · {ECOSYSTEM_STATS.labsCount} LABS · TOTAL {ALL_ECOSYSTEM_PROJECTS.length}
                   </span>
                   <button type="button" className="origin-cta-btn" onClick={onNextWorld}>
                     <span>CONTINUE TO NEXT DIMENSION</span>
