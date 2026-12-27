@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight, Monitor, Volume2, VolumeX } from 'lucide-react';
 import { IDENTITY } from '../data/universe';
 
 interface IntroOverlayProps {
@@ -109,6 +109,10 @@ export function IntroOverlay({
                 <span>ENTER THE UNIVERSE</span>
                 <ArrowRight size={16} />
               </button>
+              <p className="intro-desktop-note" role="note">
+                <Monitor size={13} aria-hidden="true" />
+                <span>NOTE: On mobile phones, keep in Desktop Mode for the best 3D experience.</span>
+              </p>
             </motion.div>
           </div>
 
