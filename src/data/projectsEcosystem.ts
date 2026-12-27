@@ -60,6 +60,11 @@ const PUBLISHED_REPOS = new Set<string>([
   'pdf-question-answering-system',
   'prompt-engineering-toolkit',
   'real-time-object-detection',
+  'sentiment-analysis-platform',
+  'smart-expense-tracker',
+  'smart-qr-code-scanner',
+  'time-series-forecasting-dashboard',
+  'virtual-try-on-system',
 ]);
 
 const GH = (repo: string) =>
