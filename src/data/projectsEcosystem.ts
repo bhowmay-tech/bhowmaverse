@@ -24,7 +24,7 @@ export const FEATURED_ECOSYSTEM: EcosystemProject[] = PROJECTS.map((p, idx) => (
     idx === 0
       ? 'Cosmetic ingredient labels are dense and confusing for everyday consumers trying to protect their skin and hair.'
       : idx === 1
-        ? 'Collegiate tech events often rely on generic registration pages that fail to inspire student builders.'
+        ? 'Grassroots athletes and sports organizers lack a unified platform for teams, tournaments, scouting, and AI coaching.'
         : idx === 2
           ? 'Early-stage builders struggle to translate rough ideas into structured specs, architecture, and build roadmaps.'
           : 'A living portfolio needs dedicated architectural space to evolve alongside new experiments.',
@@ -33,7 +33,7 @@ export const FEATURED_ECOSYSTEM: EcosystemProject[] = PROJECTS.map((p, idx) => (
     idx === 0
       ? 'React + TypeScript SPA with AI ingredient reasoning pipeline, deployed cleanly on Vercel.'
       : idx === 1
-        ? 'Modular React storytelling frontend with choreographed GSAP/motion reveals and responsive track discovery.'
+        ? 'Python REST API + MongoDB (with FileMongoClient JSON fallback) + JavaScript frontend + AI scouting/coaching endpoints, deployed on Vercel.'
         : idx === 2
           ? 'Multi-stage prompt orchestration pipeline converting raw briefs into typed specs, flows, and milestone plans.'
           : 'Extensible modular monument registry integrated into the BHOWMAVERSE 3D spline scene.',

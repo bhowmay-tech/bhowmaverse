@@ -331,7 +331,7 @@ export function createProjectPlateTexture(
     }
     ctx.fillStyle = '#e0b882';
     ctx.font = '500 22px monospace';
-    ctx.fillText("ST. PETER'S · FLAGSHIP EXPERIENCE", 64, 150);
+    ctx.fillText('ATHLETES · AI · TOURNAMENTS', 64, 150);
   } else if (style === 'dream') {
     const grad = ctx.createLinearGradient(0, 0, 768, 1024);
     grad.addColorStop(0, '#060a10');
